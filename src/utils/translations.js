@@ -1,0 +1,65 @@
+const translations = {
+  en: {
+    welcomeTitle: "Welcome to Smart Hospital Navigation",
+    welcomeSubtitle: "Choose Your Preferred Language",
+    chooseLanguage: "Choose Your Language / अपनी भाषा चुनें",
+    deptTitle: "Select Department",
+    deptSubtitle: "Choose the medical department you need",
+    doctorTitle: "Select Doctor",
+    doctorSubtitle: "Choose from available senior doctors",
+    slipHeader: "Appointment Summary",
+    slipSubheader: "Your visit details",
+    appointmentTitle: "Appointment Details",
+    deptLabel: "Department:",
+    doctorLabel: "Doctor:",
+    roomLabel: "Room No.:",
+    timeLabel: "OPD Time:",
+    tokenLabel: "Your Token:",
+    waitLabel: "Est. Wait:",
+    printBtn: "🖨 Print Slip",
+    downloadBtn: "📱 Download QR",
+    startAgainBtn: "🔁 Start Again",
+    mapTitle: "Hospital Floor Map",
+    footerText: "Powered by SRMS Hospital",
+    nowServing: "Now Serving: Token",
+    yourTokenIs: "Your Token:",
+    minutesWait: "mins wait",
+    available: "🟢 Available",
+    onLeave: "🔴 On Leave",
+    opdClosed: "⏳ OPD Closed"
+  },
+  hi: {
+    welcomeTitle: "स्मार्ट अस्पताल नेवीगेशन में आपका स्वागत है",
+    welcomeSubtitle: "अपनी पसंदीदा भाषा चुनें",
+    chooseLanguage: "अपनी भाषा चुनें / Choose Your Language",
+    deptTitle: "विभाग चुनें",
+    deptSubtitle: "आपको जिस मेडिकल विभाग की जरूरत है उसे चुनें",
+    doctorTitle: "डॉक्टर चुनें",
+    doctorSubtitle: "उपलब्ध वरिष्ठ डॉक्टरों में से चुनें",
+    slipHeader: "अपॉइंटमेंट सारांश",
+    slipSubheader: "आपकी विजिट का विवरण",
+    appointmentTitle: "अपॉइंटमेंट विवरण",
+    deptLabel: "विभाग:",
+    doctorLabel: "डॉक्टर:",
+    roomLabel: "कमरा नं.:",
+    timeLabel: "ओपीडी समय:",
+    tokenLabel: "आपका टोकन:",
+    waitLabel: "अनुमानित प्रतीक्षा:",
+    printBtn: "🖨 स्लिप प्रिंट करें",
+    downloadBtn: "📱 QR डाउनलोड करें",
+    startAgainBtn: "🔁 फिर से शुरू करें",
+    mapTitle: "अस्पताल मंजिल का नक्शा",
+    footerText: "कॉलेज अस्पताल टेक टीम द्वारा संचालित – फाइनल ईयर प्रोजेक्ट",
+    nowServing: "अभी सेवा में: टोकन",
+    yourTokenIs: "आपका टोकन:",
+    minutesWait: "मिनट प्रतीक्षा",
+    available: "🟢 उपलब्ध",
+    onLeave: "🔴 छुट्टी पर",
+    opdClosed: "⏳ ओपीडी बंद"
+  }
+};
+
+export default translations;
+
+// This file contains translations for the application in English and Hindi.
+// It provides a structured way to access text based on the selected language.
