@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 // import QRCode from "qrcode.react";
 import translations from "../../utils/translations";
 import { departments } from "../../utils/data";
-
+import { useNavigate } from "react-router-dom";
 const SlipPage = ({
   language,
   selectedDoctor,
@@ -11,6 +11,7 @@ const SlipPage = ({
   servingToken,
   resetFlow
 }) => {
+  const navigate = useNavigate();
   const deptName = departments[language].find((d) => d.id === selectedDepartment)?.name || "";
   const waitTime = (token - servingToken) * 1;
 
@@ -64,10 +65,16 @@ const SlipPage = ({
             </button>
             <button className="btn btn-secondary" onClick={downloadQR}>
               {translations[language].downloadBtn}
-            </button>
-            <button className="btn" onClick={resetFlow}>
+              </button>
+            <button
+              className="btn"
+              onClick={() => {
+
+                navigate("/");
+              }}
+            >
               {translations[language].startAgainBtn}
-            </button>
+            </button> 
           </div>
         </div>
       </div>

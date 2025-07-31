@@ -1,11 +1,12 @@
 import React from "react";
 import { departments } from "../../utils/data";
 import translations from "../../utils/translations";
-
+import { useNavigate } from "react-router-dom";
 const DepartmentPage = ({ language, setSelectedDepartment, setCurrentPage, speak }) => {
+  const navigate = useNavigate();
   const handleSelect = (deptId) => {
     setSelectedDepartment(deptId);
-    setCurrentPage("doctor");
+    navigate("/doctor");
   };
 
   return (

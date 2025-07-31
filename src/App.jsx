@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Route, Routes } from "react-router-dom";  
 import NavButtons from "./components/NavButtons";
 import EmergencyButton from "./components/EmergencyButton";
 import StatusBar from "./components/StatusBar";
@@ -24,6 +25,7 @@ const App = () => {
   const [token, setToken] = useState(28);
   const [servingToken, setServingToken] = useState(24);
   const { speak } = useSpeech(voiceEnabled, language);
+  
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -43,6 +45,7 @@ const App = () => {
   };
 
   return (
+    <Router>
     <div className="app-container">
       <NavButtons
         language={language}
@@ -60,50 +63,45 @@ const App = () => {
         token={token}
         language={language}
       />
-
-      {currentPage === "language" && (
-        <LanguagePage
-          setLanguage={setLanguage}
-          setCurrentPage={setCurrentPage}
-          speak={speak}
-          language={language}
-        />
-      )}
-      {currentPage === "department" && (
-        <DepartmentPage
-          language={language}
-          departments={departments[language]}
-          setSelectedDepartment={setSelectedDepartment}
-          setCurrentPage={setCurrentPage}
-          speak={speak}
-        />
-      )}
-      {currentPage === "doctor" && (
-        <DoctorPage
-          language={language}
-          doctors={doctorsData[selectedDepartment]?.[language] || []}
-          setSelectedDoctor={setSelectedDoctor}
-          setCurrentPage={setCurrentPage}
-          speak={speak}
-        />
-      )}
-      {currentPage === "slip" && (
-        <SlipPage
-          language={language}
-          selectedDoctor={selectedDoctor}
-          department={departments[language].find(
-            (d) => d.id === selectedDepartment
-          )}
-          token={token}
-          servingToken={servingToken}
-          setToken={setToken}
-          goHome={goHome}
-          speak={speak}
-        />
-      )}
+      <Routes>
+        <Route path="/" element={<LanguagePage setLanguage={setLanguage} language={language} speak={speak} />} />
+        <Route path="/department" element={
+          <DepartmentPage
+            language={language}
+            setSelectedDepartment={setSelectedDepartment}
+            setCurrentPage={setCurrentPage}
+            speak={speak}
+          />
+        } />
+        <Route path="/doctor" element={
+          <DoctorPage
+            language={language}
+            selectedDepartment={selectedDepartment}
+            
+            setSelectedDoctor={setSelectedDoctor}
+            setCurrentPage={setCurrentPage}
+            speak={speak}
+          />
+        } />
+        <Route path="/slip" element={
+          <SlipPage
+            language={language}
+            selectedDoctor={selectedDoctor}
+            selectedDepartment={selectedDepartment}
+            
+            token={token}
+            servingToken={servingToken}
+            setToken={setToken}
+            goHome={goHome}
+            speak={speak}
+          />
+        } />
+      </Routes>
+      
 
       <Footer language={language} />
     </div>
+    </Router>
   );
 };
 

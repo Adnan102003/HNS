@@ -26,7 +26,8 @@ const translations = {
     minutesWait: "mins wait",
     available: "🟢 Available",
     onLeave: "🔴 On Leave",
-    opdClosed: "⏳ OPD Closed"
+    opdClosed: "⏳ OPD Closed",
+    doctorSelected: "You have selected Dr. {name}"
   },
   hi: {
     welcomeTitle: "स्मार्ट अस्पताल नेवीगेशन में आपका स्वागत है",
@@ -55,7 +56,8 @@ const translations = {
     minutesWait: "मिनट प्रतीक्षा",
     available: "🟢 उपलब्ध",
     onLeave: "🔴 छुट्टी पर",
-    opdClosed: "⏳ ओपीडी बंद"
+    opdClosed: "⏳ ओपीडी बंद",
+     doctorSelected: "आपने डॉ. {name} को चुना है"
   }
 };
 

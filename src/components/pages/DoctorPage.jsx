@@ -1,16 +1,16 @@
 import React from "react";
-import { doctorsData } from "../../utils/data";
+import { doctorsData, departments } from "../../utils/data";
 import translations from "../../utils/translations";
+import { useNavigate } from "react-router-dom";
 
 const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurrentPage, speak }) => {
   const doctors = doctorsData[selectedDepartment]?.[language] || [];
-
   const getStatusText = (status) => {
     if (status === "available") return translations[language].available;
     if (status === "leave") return translations[language].onLeave;
     return translations[language].opdClosed;
   };
-
+  const navigate = useNavigate();
   return (
     <div className="page active" id="doctorPage">
       <div className="header">
@@ -25,7 +25,8 @@ const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurren
               className="doctor-card"
               onClick={() => {
                 setSelectedDoctor(doc);
-                setCurrentPage("slip");
+                navigate("/slip");
+                //speak(translations[language].doctorSelected.replace("{name}", doc.name));
               }}
             >
               <div className="doctor-name">{doc.name}</div>
