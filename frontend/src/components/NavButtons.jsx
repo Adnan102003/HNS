@@ -1,6 +1,23 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 
-const NavButtons = ({ toggleLanguage, toggleVoice, goHome, language, voiceEnabled }) => {
+const NavButtons = ({ language, setLanguage, voiceEnabled, setVoiceEnabled, goHome }) => {
+  const navigate = useNavigate();
+
+  const toggleLanguage = () => {
+    const newLanguage = language === "en" ? "hi" : "en";
+    setLanguage(newLanguage);
+  };
+
+  const toggleVoice = () => {
+    setVoiceEnabled(!voiceEnabled);
+  };
+
+  const handleHomeClick = () => {
+    goHome();
+    navigate("/");
+  };
+
   return (
     <div className="nav-buttons">
       <button className="nav-btn" onClick={toggleLanguage} id="langToggle">
@@ -9,7 +26,7 @@ const NavButtons = ({ toggleLanguage, toggleVoice, goHome, language, voiceEnable
       <button className="nav-btn" onClick={toggleVoice} id="voiceBtn">
         {voiceEnabled ? "🎧 Voice Off" : "🎧 Voice"}
       </button>
-      <button className="nav-btn" onClick={goHome}>🏠 Home</button>
+      <button className="nav-btn" onClick={handleHomeClick}>🏠 Home</button>
     </div>
   );
 };

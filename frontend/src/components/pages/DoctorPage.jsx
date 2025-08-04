@@ -2,15 +2,19 @@ import React from "react";
 import { doctorsData } from "../../utils/data";
 import translations from "../../utils/translations";
 import { useNavigate } from "react-router-dom";
+import mapImage from "../../assets/MAP.png";
 
-const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurrentPage, speak }) => {
+const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurrentPage, speak,setShowNumberEntry }) => {
   const doctors = doctorsData[selectedDepartment]?.[language] || [];
+  
   const getStatusText = (status) => {
     if (status === "available") return translations[language].available;
     if (status === "leave") return translations[language].onLeave;
     return translations[language].opdClosed;
   };
+  
   const navigate = useNavigate();
+
   return (
     <div className="page active" id="doctorPage">
       <div className="header">
@@ -25,6 +29,7 @@ const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurren
               className="doctor-card"
               onClick={() => {
                 setSelectedDoctor(doc);
+                setShowNumberEntry(true);
                 navigate("/slip");
                 //speak(translations[language].doctorSelected.replace("{name}", doc.name));
               }}
@@ -36,14 +41,8 @@ const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurren
             </div>
           ))}
         </div>
-        <div className="map-container">
-          <h3>{translations[language].mapTitle}</h3>
-          <div className="map-placeholder">
-            <center>
-              <img src="/map.png" height="380px" width="600px" alt="Hospital Map" />
-            </center>
-          </div>
-        </div>
+        
+        
       </div>
     </div>
   );
