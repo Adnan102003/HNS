@@ -2,9 +2,9 @@ import React from "react";
 import { doctorsData } from "../../utils/data";
 import translations from "../../utils/translations";
 import { useNavigate } from "react-router-dom";
-import mapImage from "../../assets/MAP.png";
+// import mapImage from "../../assets/MAP.png";
 
-const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurrentPage, speak,setShowNumberEntry }) => {
+const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurrentPage, speak }) => {
   const doctors = doctorsData[selectedDepartment]?.[language] || [];
   
   const getStatusText = (status) => {
@@ -29,7 +29,6 @@ const DoctorPage = ({ language, selectedDepartment, setSelectedDoctor, setCurren
               className="doctor-card"
               onClick={() => {
                 setSelectedDoctor(doc);
-                setShowNumberEntry(true);
                 navigate("/slip");
                 //speak(translations[language].doctorSelected.replace("{name}", doc.name));
               }}

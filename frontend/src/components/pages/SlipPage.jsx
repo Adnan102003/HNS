@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import translations from "../../utils/translations";
 import { departments } from "../../utils/data";
 import { useNavigate } from "react-router-dom";
-import mapImage from "../../assets/MAP.png";
+// import mapImage from "../../assets/MAP.png";
 
 const SlipPage = ({
   language,
@@ -140,7 +140,7 @@ const SlipPage = ({
           >
             <center>
               <img 
-                src={mapImage} 
+                // src={mapImage} 
                 height="380px" 
                 width="600px" 
                 alt="Hospital Map"
@@ -220,7 +220,7 @@ const SlipPage = ({
               ✕
             </button>
             <img 
-              src={mapImage} 
+              // src={mapImage} 
               alt="Hospital Map" 
               style={{
                 width: "100%",

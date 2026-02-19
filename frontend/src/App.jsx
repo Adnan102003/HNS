@@ -19,13 +19,13 @@ const App = () => {
   const [language, setLanguage] = useState(
     localStorage.getItem("hospitalKioskLang") || "en"
   );
-  const [voiceEnabled, setVoiceEnabled] = useState(false);
+  const [voiceEnabled, setVoiceEnabled] = useState(true);
   const [currentPage, setCurrentPage] = useState("language");
   const [selectedDepartment, setSelectedDepartment] = useState("");
   const [selectedDoctor, setSelectedDoctor] = useState({});
   const [token, setToken] = useState(28);
   const [servingToken, setServingToken] = useState(24);
-  const { speak } = useSpeech(voiceEnabled, language);
+  const { speak } = useSpeech(language,voiceEnabled);
   
 
   useEffect(() => {
